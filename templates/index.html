@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<session class="hero">
+    <div class="container hero-grid" data-aos="fade-up">
+        <div class="hero-left">
+            <h1> Hi, I'm <span class="accent">Priyansh</span></h1>
+            <p class="lead">I build modern web applications using <strong> Flask</strong>, <strong>JavaScript</strong>
+                and data-driven backends.</p>
+            <div class="hero-cta">
+                <a class="btn" href="#projects">View Projects</a>
+                <a class="btn btn-outline" href="/static/resume.pdf" download>DOWNLOAD Resume </a>
+
+            </div>
+        </div>
+        <div class="hero-right" data-aos="fade-left">
+            <img src="/static/images/placeholder.png" alt="profile" class="profile-img">
+        </div>
+    </div>
+</session>
+
+<session id="about" class="section container" data-aos="fade-up">
+    <h2> ABOUT Me</h2>
+    <p>I am an Integrated B.Tech + Mtech student in Computational & Data Science at VIT BHOPAL. I build full-stack web
+        apps, deploy ML models and design clean interfaces. </p>
+
+</session>
+
+<section id="projects" class="section container" data-aos="fade-up">
+    <h2> Featured Projects</h2>
+    <div class="projects-grid">
+        {% for p in projects %}
+        <article class="project-card" data-aos="zoom-in">
+            <img src="{{p.image}}" alt="{{p.title}}">
+            <div class="project-body">
+                <h3>{{p.title}}</h3>
+                <p class="summary">{{p.summary}}</p>
+                <p class="tech">{{p.tech | join(',')}}</p>
+                <div class="project-links">
+                    <a href="{{p.github}}" target="_blank">Code</a>
+                    {% if p.live and p.live != '#' %}<a href="{{p.live}}" target="_blank">Live</a>{% endif %}
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="contact" class="section container" data-aos="fade-up">
+    <h2> CONTACT</h2>
+    {% with messages = get_flashed_messages(with_categories = true) %}
+    {% if messages %}
+    <ul class="flashes">
+        {% for category, message in messages %}
+        <li class="flash {{ category}}"> {{message}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+
+    <form action="/contact" method="POST" class="contact-form">
+        <div class="input-row">
+            <input name="name" placeholder="Your name" required>
+            <input name="email" placeholder="Youe email" required>
+        </div>
+        <textarea name="message" placeholder="How can I help?" rows="6" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+</section>
+
+{% endblock %}
